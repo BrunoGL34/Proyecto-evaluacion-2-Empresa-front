@@ -1,0 +1,21 @@
+<input [(ngModel)]="filtro" placeholder="Buscar por nombre" />
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Apellido</th>
+      <th>Área</th>
+      <th colspan="2">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let emp of empleadosFiltrados">
+      <td>{{ emp.nombre }}</td>
+      <td>{{ emp.apellido }}</td>
+      <td>{{ emp.area?.nombre }}</td>
+      <td><button (click)="editar(emp)">Editar</button></td>
+      <td><button (click)="eliminar(emp.id)">Eliminar</button></td>
+    </tr>
+  </tbody>
+</table>
